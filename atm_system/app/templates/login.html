@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Biometric Login - ATM</title>
+  <style>
+    body { font-family:'Poppins',sans-serif; background:linear-gradient(135deg,#4e54c8,#8f94fb); color:white; margin:0; display:flex; justify-content:center; align-items:flex-start; height:100vh; }
+    .form-container { background: rgba(255,255,255,0.12); padding:26px; border-radius:14px; width:380px; margin-top:40px; text-align:center;}
+    input, button { width:88%; padding:10px; margin:8px 0; border-radius:8px; border:none; }
+    button { background:white; color:#4e54c8; font-weight:700; cursor:pointer; }
+    video { border-radius:8px; border:2px solid rgba(255,255,255,0.18); margin-top:8px; }
+    .small { font-size:13px; color:#eee; }
+    #message { margin-top:10px; }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Biometric Login</h2>
+    <form id="loginForm">
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="text" name="atm_pin" placeholder="ATM Pin (4 digits)" required>
+
+      <h4>Face Capture</h4>
+      <video id="cameraFace" width="300" height="200" autoplay playsinline></video>
+      <canvas id="snapshotFace" width="300" height="200" style="display:none;"></canvas>
+      <input type="hidden" id="capturedFace" name="capturedFace">
+      <button type="button" id="captureFaceBtn">Capture Face</button>
+
+      <h4>Eye Capture</h4>
+      <video id="cameraEye" width="300" height="200" autoplay playsinline></video>
+      <canvas id="snapshotEye" width="300" height="200" style="display:none;"></canvas>
+      <input type="hidden" id="capturedEye" name="capturedEye">
+      <button type="button" id="captureEyeBtn">Capture Eyes</button>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <div id="message" class="small"></div>
+    <p class="small"><a href="{{ url_for('main.signup') }}" style="color:#fff">Need an account? Sign up</a></p>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/capture_eye.js') }}"></script>
+
+  <script>
+  // AJAX login behavior
+  document.addEventListener("DOMContentLoaded", function () {
+    const loginForm = document.getElementById("loginForm");
+    const msg = document.getElementById("message");
+
+    loginForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      msg.textContent = "Verifying biometric, please wait...";
+
+      try {
+        const resp = await fetch("/login", { method: "POST", body: formData });
+        const data = await resp.json();
+        if (data.status === "success") {
+          msg.style.color = "#00ff7a";
+          msg.textContent = "Login successful! Redirecting...";
+          setTimeout(() => window.location.href = "/dashboard", 600);
+        } else {
+          msg.style.color = "#ffcccb";
+          msg.textContent = data.message || "Login failed. Try again.";
+        }
+      } catch (err) {
+        msg.style.color = "#ffcccb";
+        msg.textContent = "Server error. Try again.";
+      }
+    });
+  });
+  </script>
+</body>
+</html>

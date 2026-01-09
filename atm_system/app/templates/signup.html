@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up - Biometric ATM</title>
+  <style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #4e54c8, #8f94fb);
+    color: white;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .form-container {
+    background: rgba(255,255,255,0.12);
+    padding: 28px;
+    border-radius: 18px;
+    text-align: center;
+    width: 94%;
+    max-width: 420px;
+    margin: 36px auto;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.25);
+  }
+  input, button, select {
+    width: 90%;
+    margin: 10px 0;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+  }
+  button { background:white; color:#4e54c8; font-weight:700; cursor:pointer;}
+  button:hover { transform:scale(1.02); }
+  video { border-radius:8px; border:2px solid rgba(255,255,255,0.18); margin-top:8px;}
+  h2{ margin-bottom:6px; }
+  .small { font-size:13px; color:#eee; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Create account</h2>
+    <form method="POST" enctype="multipart/form-data">
+  <input type="text" name="name" placeholder="Full Name" required>
+  <input type="email" name="email" placeholder="Email" required>
+  <input type="password" name="password" placeholder="Password" required>
+  <input type="text" name="atm_pin" placeholder="ATM Pin" maxlength="4" required>
+
+  <!-- Face Capture -->
+  <div class="camera-section">
+    <h4>Face Capture</h4>
+    <video id="cameraFace" width="300" height="200" autoplay></video>
+    <canvas id="snapshotFace" width="300" height="200" style="display:none;"></canvas>
+    <input type="hidden" id="capturedFace" name="capturedFace">
+    <button type="button" id="captureFaceBtn">Capture Face</button>
+  </div>
+
+  <!-- Eye Capture -->
+  <div class="camera-section">
+    <h4>Eye Capture</h4>
+    <video id="cameraEye" width="300" height="200" autoplay></video>
+    <canvas id="snapshotEye" width="300" height="200" style="display:none;"></canvas>
+    <input type="hidden" id="capturedEye" name="capturedEye">
+    <button type="button" id="captureEyeBtn">Capture Eyes</button>
+  </div>
+
+  <button type="submit" style="margin-top:15px;">Sign Up</button>
+</form>
+
+    <p class="small">Password must be 8+ chars and include uppercase, lowercase, digit and special char.</p>
+    <p class="small">ATM PIN must be exactly 4 digits. Minimum deposit later is ₹500 to activate account.</p>
+    <p><a href="{{ url_for('main.login') }}" style="color:#fff">Already registered? Login</a></p>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/capture_eye.js') }}"></script>
+</body>
+</html>
